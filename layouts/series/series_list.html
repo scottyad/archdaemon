@@ -1,0 +1,30 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+<div class="post-content md-content">
+  {{ .Content }}
+
+  <h2>Posts in this series:</h2>
+  <ul>
+    {{ $currentSeries := "Thermal Tuning & Optimization" }}
+    {{ $seriesPosts := slice }}
+    {{ range site.RegularPages }}
+      {{ if in .Params.series $currentSeries }}
+        {{ $seriesPosts = $seriesPosts | append . }}
+      {{ end }}
+    {{ end }}
+    {{ range sort $seriesPosts "Params.part" }}
+    <li>
+      <strong>Part {{ .Params.part }}:</strong> <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ if .Description }}
+      <p><em>{{ .Description }}</em></p>
+      {{ else }}
+      <p><em>{{ .Summary | plainify | truncate 150 }}</em></p>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

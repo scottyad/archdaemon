@@ -1,0 +1,27 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+<div class="post-content">
+  {{ .Content }}
+
+  <h2>Posts in this series:</h2>
+  <ul>
+    {{ $term := .Data.Term | urlize }}
+    {{ $series := index site.Taxonomies.series $term }}
+
+    {{ if $series }}
+        {{ range $series.Pages.ByParam "part" }}
+        <li>
+          <strong>Part {{ .Params.part }}:</strong> 
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <p><em>{{ .Description | default .Summary }}</em></p>
+        </li>
+        {{ end }}
+    {{ else }}
+        <li>No posts found for series: {{ .Data.Term }}</li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

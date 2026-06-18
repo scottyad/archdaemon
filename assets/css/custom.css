@@ -1,0 +1,12 @@
+/* Force dark mode - cache bust v2 */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: rgb(29, 30, 32) !important;
+  color: rgb(218, 218, 219) !important;
+}
+
+/* Override any light mode that sneaks through */
+body {
+  background: rgb(29, 30, 32) !important;
+  color: rgb(218, 218, 219) !important;
+}
