@@ -1,6 +1,6 @@
-baseURL = 'https://archdaemon.xyz'
+baseURL = 'https://archpanda.xyz'
 locale = 'en-us'
-title = 'Archdaemon'
+title = 'Archpanda'
 theme = 'PaperMod'
 
 [params]
@@ -17,10 +17,10 @@ theme = 'PaperMod'
 
   [params.profileMode]
     enabled = true
-    title = 'Archdaemon'
+    title = 'Archpanda'
     subtitle = 'Thermal engineering, Linux optimization, and the art of keeping things cool'
-    imageUrl = ''
-    imageTitle = ''
+    imageUrl = 'archpanda-square.png'
+    imageTitle = 'ArchPanda mascot'
     imageWidth = 120
     imageHeight = 120
 
@@ -28,8 +28,8 @@ theme = 'PaperMod'
       name = 'Posts'
       url = '/posts/'
     [[params.profileMode.buttons]]
-      name = 'Thermal Tuning Series'
-      url = '/series/thermal-tuning-optimization/'
+      name = 'Manual & Tools'
+      url = 'https://tattvamasi2.gumroad.com/l/erddia'
     [[params.profileMode.buttons]]
       name = 'Work With Me'
       url = '/work-with-me/'
@@ -42,7 +42,7 @@ theme = 'PaperMod'
     url = 'https://github.com/scottyad'
   [[params.socialIcons]]
     name = 'link'
-    url = 'https://archdaemon.pages.dev'
+    url = 'https://archpanda.pages.dev'
 
 [menu]
   [[menu.main]]
@@ -50,6 +50,11 @@ theme = 'PaperMod'
     name = 'Posts'
     url = '/posts/'
     weight = 10
+  [[menu.main]]
+    identifier = 'store'
+    name = 'Manual & Tools'
+    url = 'https://tattvamasi2.gumroad.com/l/erddia'
+    weight = 12
   [[menu.main]]
     identifier = 'work-with-me'
     name = 'Work With Me'
@@ -60,11 +65,6 @@ theme = 'PaperMod'
     name = 'About'
     url = '/about/'
     weight = 20
-
-[taxonomies]
-  category = "categories"
-  tag = "tags"
-  series = "series"
 
 [outputs]
   home = ['HTML', 'RSS', 'JSON']
