@@ -15,6 +15,14 @@ theme = 'PaperMod'
   ShowAllPagesInArchive = true
   ShowPageNums = true
 
+  [params.assets]
+    favicon = 'favicon.svg'
+    favicon16x16 = 'favicon-16x16.png'
+    favicon32x32 = 'favicon-32x32.png'
+    apple_touch_icon = 'apple-touch-icon.png'
+    theme_color = '#0f172a'
+    msapplication_TileColor = '#0f172a'
+
   [params.profileMode]
     enabled = true
     title = 'Archpanda'
